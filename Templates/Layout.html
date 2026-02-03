@@ -1,0 +1,17 @@
+<!--{% load static %}-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+     <link rel="stylesheet" href="{% static 'Bootstrap/css/bootstrap.min.css' %}">
+
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="{% static 'Bootstrap/js/bootstrap.min.js' %}"></script>
+</head>
+<body>
+{% include 'Navbar.html' %}
+{% block abcd %} {% endblock %}
+
+</body>
+</html>

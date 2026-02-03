@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+{% block abcd %}
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
+    {% if messages %}
+    <div>
+        {% for message in messages %}
+        <div class="alert {{message.tags}}" style="margin-bottom: 15px; padding: 10px; border-radius: 5px; color: white; background-color: {% if message.tags == 'error' %}#f44336{% elif message.tags == 'success' %}#4CAF50{% else %}#2196F3{% endif %};">
+            {{message}}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="margin-bottom: 30px; padding: 20px; border: 1px solid #4CAF50; border-radius: 10px; background-color: #f9f9f9;">
+        <form method="get" action="{% url 'apartments' %}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 15px;">
+            <label for="city" style="font-weight: bold; color: #2196F3;">Filter by City:</label>
+            <input type="text" id="city" name="city" placeholder="Enter city" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            <button type="submit" style="padding: 10px 15px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Filter</button>
+            <a href="{% url 'apartments' %}" style="text-decoration: none;">
+                <button type="button" style="padding: 10px 15px; background-color: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">Show All</button>
+            </a>
+        </form>
+    </div>
+
+    <!-- רשימת דירות -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        {% for aa in Apartments %}
+        {% if aa.status == "forSale" %}
+        <div style="padding: 20px; border: 1px solid #4CAF50; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); background-color: #ffffff;">
+            <h4 style="color: #4CAF50;">City: {{aa.city}}</h4>
+            <h4 style="color: #4CAF50;">Price: {{aa.price}}</h4>
+            <h4 style="color: #4CAF50;">Neighborhood: {{aa.neighborhood}}</h4>
+            <h4 style="color: #4CAF50;">Street: {{aa.street}}</h4>
+            <h4 style="color: #4CAF50;">Floor: {{aa.floor}}</h4>
+            <h4 style="color: #4CAF50;">Number of Rooms: {{aa.numberOfRooms}}</h4>
+            <h4 style="color: #4CAF50;">Status: {{aa.status}}</h4>
+            <h4 style="color: #4CAF50;">Elevator: {{aa.elevator}}</h4>
+            <h4 style="color: #4CAF50;">Percent: {{aa.percent}}</h4>
+
+            <!-- תמונות דירה -->
+            {% for img in aa.apartment_images.all %}
+            <div style="margin-top: 15px; text-align: center;">
+                <img src="{{ img.image.url }}" alt="Apartment Image" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 5px;">
+            </div>
+            {% endfor %}
+
+            <!-- כפתור פתיחת פנייה -->
+            <form method="post" action="{% url 'create_inquiry' %}" style="margin-top: 15px;">
+                {% csrf_token %}
+                <input type="hidden" name="apartmentId" value="{{aa.apartmentId}}">
+                <button type="submit" style="width: 100%; padding: 15px; background-color: #2196F3; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer;">Open Inquiry</button>
+            </form>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

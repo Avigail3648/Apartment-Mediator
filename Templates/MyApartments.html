@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% block abcd %}
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
+
+    {% if messages %}
+    <div>
+        {% for message in messages %}
+        <div class="alert {{message.tags}}" style="margin-bottom: 15px; padding: 10px; border-radius: 5px; color: white; background-color: {% if message.tags == 'error' %}#f44336{% elif message.tags == 'success' %}#4CAF50{% else %}#2196F3{% endif %};">
+            {{message}}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="margin-bottom: 30px; padding: 20px; border: 1px solid #4CAF50; border-radius: 10px; background-color: #f9f9f9;">
+        <h4 style="color: #4CAF50; font-weight: bold;">Commission Total: {{MyApartments.commissionTotal}}</h4>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        {% for aa in MyApartments %}
+        {% if aa.status == "forSale" %}
+        <div style="padding: 20px; border: 1px solid #4CAF50; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); background-color: #ffffff;">
+            <h4 style="color: #4CAF50;">City: {{aa.city}}</h4>
+            <h4 style="color: #4CAF50;">Price: {{aa.price}}</h4>
+            <h4 style="color: #4CAF50;">Neighborhood: {{aa.neighborhood}}</h4>
+            <h4 style="color: #4CAF50;">Street: {{aa.street}}</h4>
+            <h4 style="color: #4CAF50;">Floor: {{aa.floor}}</h4>
+            <h4 style="color: #4CAF50;">Number of Rooms: {{aa.numberOfRooms}}</h4>
+            <h4 style="color: #4CAF50;">Elevator: {{aa.elevator}}</h4>
+            <h4 style="color: #4CAF50;">Is Broker: {{aa.isBroker}}</h4>
+
+            {% if aa.status == "sold" %}
+            <h4 style="color: #4CAF50;">Profit: {{ aa.profit }}</h4>
+            {% endif %}
+            {% if aa.isBroker == True %}
+            <h4 style="color: #4CAF50;">Percent: {{ aa.percent }}</h4>
+            {% endif %}
+            <h4 style="color: #4CAF50;">Status: {{aa.status}}</h4>
+            {% if user.role == 'seller' %}
+            <form method="POST" action="{% url 'delete_apartment' aa.apartmentId %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">delete apartment</button>
+            </form>
+{% endif %}
+
+            <form method="post" action="{% url 'view_my_inquiries' %}" style="margin-top: 15px;">
+                {% csrf_token %}
+                <select name="status" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px;">
+                    <option value="forSale" {% if aa.status == "forSale" %}selected{% endif %}>For Sale</option>
+                    <option value="sold" {% if aa.status == "sold" %}selected{% endif %}>Sold</option>
+                </select>
+                <input type="hidden" name="apartmentId" value="{{ aa.apartmentId }}">
+
+                <button type="submit" name="action" value="save_changes" style="width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-bottom: 10px;">Save Changes</button>
+
+                <button type="submit" name="action" value="view_inquiries" style="width: 100%; padding: 10px; background-color: #2196F3; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer;">View Inquiries</button>
+            </form>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

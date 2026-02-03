@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <!-- קישורים שכל המשתמשים רואים -->
+                <li class="nav-item">
+                    <a class="nav-link active link-green" aria-current="page" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active link-blue" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active link-green" href="{% url 'register' %}">Register</a>
+                </li>
+
+                <!-- קישורים למשתמשים מחוברים -->
+                {% if user.is_authenticated %}
+                {% if user.role == 'buyer' %}
+                <li class="nav-item">
+                    <a class="nav-link active link-blue" href="{% url 'apartments' %}">Apartments</a>
+                </li>
+                {% endif %}
+
+                {% if user.role == 'seller' %}
+                <li class="nav-item">
+                    <a class="nav-link active link-blue" href="{% url 'apartments' %}">Apartments</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active link-green" href="{% url 'addapartment' %}">Add Apartment</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active link-blue" href="{% url 'my_apartments' %}">My Apartments</a>
+                </li>
+                {% endif %}
+                {% endif %}
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link active link-blue" href="{% url 'logout' %}">logout</a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .link-green {
+      color: green;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .link-green:hover {
+      color: limegreen;
+    }
+
+    .link-blue {
+      color: teal;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .link-blue:hover {
+      color: dodgerblue;
+    }
+
+    .navbar {
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 10px;
+    }
+
+    .nav-link {
+      margin-right: 15px;
+      font-size: 16px;
+    }
+</style>

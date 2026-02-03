@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block abcd %}
+{% for uu in userInquiries %}
+<div>
+    <h4>phone: {{uu.phone}}</h4>
+
+</div>
+{% endfor %}
+<form method="post" action="{% url 'my_apartments' %}">
+    {% csrf_token %}
+    <button type="submit">back to MyApartments</button>
+</form>
+{% endblock %}
